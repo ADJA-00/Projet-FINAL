@@ -1,0 +1,817 @@
+ :root { /* Variables CSS globales pour les couleurs, les rayons, les transitions, etc. */
+  --bg-main: #000000;
+  --bg-section: #050509;
+  --text-main: #f5f5f7;
+  --accent: #2997ff;
+  --accent-soft: rgba(41, 151, 255, 0.16);
+  --card-bg: rgba(15, 15, 20, 0.9);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --radius-lg: 24px;
+  --transition-fast: 200ms ease-out;
+}
+
+/* Variables CSS globales pour couleurs, rayons, transitions */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #111827 0, #020617 40%, #000 100%);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Titres principaux - style commun */
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+p {
+  color: rgba(245, 245, 247, 0.72);
+  line-height: 1.6;
+}
+
+/* ===== Barre de navigation ===== */
+
+/* NAVBAR */
+.custom-navbar {
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.custom-navbar .navbar-brand {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.custom-navbar .nav-link {
+  color: rgba(248, 248, 248, 0.82) !important;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.custom-navbar .nav-link.active,
+.custom-navbar .nav-link:hover {
+  color: #ffffff !important;
+}
+
+/* ===== Section héro avec vidéo de fond ===== */
+/*
+  .hero-video : conteneur global du hero, positionné en relative pour permettre
+  le positionnement absolu de la vidéo de fond et du voile sombre.
+*/
+.hero-video {
+  position: relative;
+  min-height: 100vh;
+  padding-top: 72px; /* espace pour la navbar fixe en haut */
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+
+/* Voile sombre superposé sur la vidéo pour augmenter le contraste du texte */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.2);
+  transform: scale(1.02);
+  z-index: 1;
+}
+
+.hero-video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.85));
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  min-height: calc(100vh - 72px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+  padding: 0 1.5rem 4rem;
+}
+
+/* Conteneur du texte et des appels à l'action dans le hero */
+
+.hero-content h1 {
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  margin-bottom: 1rem;
+}
+
+/* titre principal du hero, responsive grâce à clamp() */
+
+.hero-content p {
+  font-size: 1.1rem;
+  max-width: 520px;
+  margin-bottom: 2rem;
+}
+
+/* sous-texte explicatif, limité en largeur pour la lisibilité */
+
+.hero-kicker {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(209, 213, 219, 0.9);
+  margin-bottom: 0.9rem;
+}
+
+/* petit texte d'accroche au-dessus du titre */
+
+.hero-title {
+  font-size: clamp(2.8rem, 5.2vw, 4.3rem);
+  margin-bottom: 1rem;
+}
+
+/* titre principal */
+
+.hero-title span {
+  background: linear-gradient(120deg, #60a5fa, #38bdf8, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+
+/* ===== Animations ===== */
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  max-width: 620px;
+  margin-inline: auto;
+  color: rgba(229, 231, 235, 0.9);
+}
+
+/* ===== Boutons Apple ===== */
+
+/* Animations */
+@keyframes bounce-soft {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-6px) scale(1.02);
+  }
+  70% {
+    transform: translateY(0) scale(1.01);
+  }
+  100% {
+    transform: translateY(-3px) scale(1.01);
+  }
+}
+/*
+  bounce-soft : animation utilisée sur hover des boutons pour
+  simuler un léger rebond 
+*/
+
+/* Buttons */
+.btn-apple {
+  position: relative;
+
+/*
+  - box-sizing en border-box pour tous les éléments et pseudos
+*/
+  padding: 0.9rem 2.4rem;
+  border-radius: 999px;
+  border: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #ffffff, #d1d5db);
+  color: #000000;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    background var(--transition-fast), box-shadow 220ms ease-out;
+  overflow: hidden;
+}
+
+.btn-apple:hover {
+  animation: bounce-soft 350ms ease-out forwards;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5), 0 0 38px rgba(255, 255, 255, 0.65),
+    0 32px 70px rgba(0, 0, 0, 0.85);
+  background: #ffffff;
+  color: #000;
+}
+
+
+/* ===== Sections standardisées ===== */
+/* Sections */
+section {
+  position: relative;
+}
+
+#about,
+#search,
+#product {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+/*
+  Règles d'espacement communes aux sections principales du site.
+  
+*/
+
+/* Fin du fichier de styles principal. */
+
+/* ===== Styles spécifiques au panier (offcanvas) ===== */
+
+/* icône panier et compteur */
+.cart-icon {
+  color: var(--text-main);
+  font-size: 1.3rem;
+}
+/* petit badge de compteur sur l'icône du panier */
+.cart-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: var(--accent);
+  color: #000;
+  width: 18px;
+  height: 18px;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+/* liste d'articles dans le panier */
+.offcanvas-body .list-group-item {
+  background: var(--card-bg);
+  border: none;
+}
+
+/* image miniature pour chaque produit dans le panier */
+.cart-thumb {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+}
+
+/* ===== Offcanvas panier : styles optimisés et sans doublons ===== */
+
+.offcanvas {
+  width: 340px;
+  overflow-x: hidden;
+  background: var(--bg-section);
+  color: var(--text-main);
+  backdrop-filter: blur(10px);
+  box-shadow: -4px 0 20px rgba(0,0,0,0.6);
+}
+
+.offcanvas-header {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* chaque ligne de la liste doit pouvoir se plier */
+.offcanvas-body .list-group-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  background: var(--card-bg);
+  border: none;
+}
+
+/* première partie (miniature + nom) autorise le rétrécissement */
+.offcanvas-body .list-group-item > div:first-child {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* nom long se casse proprement */
+.offcanvas-body .list-group-item > div span {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  flex: 1 1 auto;
+}
+
+/* survol léger des éléments de liste */
+.offcanvas-body .list-group-item.shadow-sm {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* boutons +/- : circulaires et centrés */
+.offcanvas-body .btn-outline-secondary {
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* petite croix pour retirer un article */
+.offcanvas-body .btn-outline-danger {
+  padding: 0 0.4rem;
+  line-height: 1;
+}
+
+/* bouton commander remplit la largeur */
+.offcanvas-body .btn-dark {
+  width: 100%;
+}
+
+/* fin du fichier CSS principal */
+
+#about {
+  background: radial-gradient(circle at top left, #0b1120, #020617 60%, #000 100%);
+}
+
+ #product {
+  background: #000000;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* About */
+.about-section {
+  position: relative;
+}
+/*
+  Effet de halo lumineux subtil en arrière-plan de la section "About" pour
+  ajouter de la profondeur et un aspect plus dynamique sans distraire du contenu.
+*/
+.about-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(96, 165, 250, 0.18), transparent 55%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+/* Conteneur du contenu de la section "About", positionné au-dessus du halo lumineux */
+.about-section .container {
+  position: relative;
+  z-index: 1;
+}
+/* Titre de la section "About" avec un léger dégradé pour le faire ressortir */
+.about-subtitle {
+  color: rgba(209, 213, 219, 0.85);
+  max-width: 540px;
+  margin-inline: auto;
+}
+/* Conteneur pour le contenu principal de la section "About", avec un espacement supérieur pour séparer du titre */
+.about-content {
+  margin-top: 1.5rem;
+}
+/* Conteneur de l'image dans la section "About", avec positionnement relatif pour permettre le placement du halo lumineux derrière l'image */
+.about-image-wrap {
+  position: relative;
+  display: inline-block;
+}
+/* Image de la section "About" avec un arrondi complet, une ombre portée pour le faire ressortir, et un effet de halo lumineux subtil derrière l'image pour ajouter de la profondeur */
+.image {
+  width: 260px;
+  height: 260px;
+  border-radius: 999px;
+  object-fit: cover;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.9);
+}
+/* Halo lumineux subtil derrière l'image de la section "About" pour ajouter de la profondeur et un aspect plus dynamique sans distraire du contenu */
+.about-glow {
+  position: absolute;
+  inset: -15%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.4), transparent 60%);
+  filter: blur(14px);
+  opacity: 0.85;
+  z-index: -1;
+}
+/* Conteneur de la carte d'information dans la section "About", avec un fond sombre semi-transparent, un arrondi prononcé, une bordure subtile et une ombre portée pour le faire ressortir du fond */
+.about-card {
+  background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.96), rgba(3, 7, 18, 0.98));
+  border-radius: 28px;
+  padding: 2.2rem 2rem;
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.9);
+}
+
+/* Search categories */
+.search-section {
+  background: radial-gradient(circle at top, #020617, #020617 40%, #000 100%);
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+/* Conteneur principal de la section "Search", avec un espacement vertical généreux pour séparer des autres sections et un positionnement relatif pour permettre les éléments décoratifs */
+.search-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+/* Titre de la section "Search" avec un léger dégradé pour le faire ressortir */
+.search-subtitle {
+  color: rgba(209, 213, 219, 0.8);
+}
+/* Conteneur de l'input de recherche, avec un fond sombre semi-transparent, un arrondi complet, une bordure subtile et une ombre portée pour le faire ressortir du fond */
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 999px;
+  padding: 0.3rem 1.1rem;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+  margin-bottom: 1.5rem;
+}
+/* Icône de recherche à l'intérieur de l'input, avec une couleur atténuée pour ne pas distraire du texte saisi */
+.search-icon {
+  color: rgba(148, 163, 184, 0.9);
+  margin-right: 0.7rem;
+}
+/* Input de recherche, avec un fond transparent pour s'intégrer au conteneur, une bordure et un contour supprimés pour un look épuré, une couleur claire pour le texte saisi, et une taille de police légèrement réduite pour s'adapter à l'esthétique générale */
+.search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #e5e7eb;
+  font-size: 0.95rem;
+}
+/* Placeholder de l'input de recherche, avec une couleur atténuée pour différencier du texte saisi et s'intégrer à l'esthétique sombre du site */
+.search-input::placeholder {
+  color: rgba(148, 163, 184, 0.9);
+}
+/* Conteneur des filtres de recherche, avec un affichage en flex pour aligner les éléments horizontalement, un espacement entre les éléments pour éviter l'encombrement, et une justification centrée pour équilibrer la mise en page */
+.search-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+}
+/* Boutons de filtre de recherche, avec un fond sombre semi-transparent, un arrondi complet, une bordure subtile, une couleur claire pour le texte, une taille de police réduite pour s'adapter à l'esthétique générale, et une transition pour les effets de survol */
+.search-pill {
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: rgba(15, 23, 42, 0.9);
+  color: rgba(226, 232, 240, 0.95);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 180ms ease-out, color 180ms ease-out, transform 180ms ease-out,
+    box-shadow 180ms ease-out;
+}
+/* Effet de survol pour les boutons de filtre de recherche, avec un changement de couleur de fond et de texte pour indiquer l'interactivité, une légère translation vers le haut pour simuler un effet de levitation, et une ombre portée plus prononcée pour renforcer l'effet de survol */
+.search-pill:hover {
+  background: #ffffff;
+  color: #020617;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.9);
+}
+/* État actif pour les boutons de filtre de recherche, avec un changement de couleur de fond et de texte pour indiquer la sélection, sans translation ni ombre portée pour différencier de l'état de survol */
+.search-pill.active {
+  background: #ffffff;
+  color: #020617;
+}
+
+/* Products */
+.product-section {
+  position: relative;
+}
+/* Effet de halo lumineux subtil en arrière-plan de la section "Products" pour ajouter de la profondeur et un aspect plus dynamique sans distraire du contenu */
+.product-header {
+  max-width: 720px;
+  margin: 0 auto 2.5rem;
+}
+/* Titre de la section "Products" avec un léger dégradé pour le faire ressortir */
+.product-subtitle {
+  color: rgba(209, 213, 219, 0.8);
+  margin-bottom: 1.4rem;
+}
+/* Conteneur des tags de produit, avec un affichage en flex pour aligner les éléments horizontalement, un espacement entre les éléments pour éviter l'encombrement, et une justification centrée pour équilibrer la mise en page */
+.product-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+/* Tags de produit, avec un fond sombre semi-transparent, un arrondi complet, une bordure subtile, une couleur claire pour le texte, une taille de police réduite pour s'adapter à l'esthétique générale, et une transformation en majuscules avec un espacement entre les lettres pour renforcer l'aspect de tag */
+.product-tag {
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(209, 213, 219, 0.9);
+}
+/* Conteneur de la grille de produits, avec un affichage en grid pour organiser les produits en colonnes, un espacement entre les éléments pour éviter l'encombrement, et une justification centrée pour équilibrer la mise en page */
+.product-grid {
+  margin-top: 1.4rem;
+}
+/* Grille de produits, avec un affichage en grid pour organiser les produits en colonnes, un espacement entre les éléments pour éviter l'encombrement, et une justification centrée pour équilibrer la mise en page */
+.product-card {
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.08), rgba(15, 15, 20, 0.98));
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+  position: relative;
+  transition: transform 220ms ease-out, box-shadow 220ms ease-out, border-color 220ms ease-out,
+    box-shadow 220ms ease-out;
+}
+/* Carte de produit, avec un fond sombre semi-transparent, un arrondi prononcé, une bordure subtile et une ombre portée pour le faire ressortir du fond, ainsi qu'une transition pour les effets de survol */
+.product-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.8);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.95);
+}
+/* Badge de produit, positionné en haut à gauche de la carte, avec un fond sombre semi-transparent, un arrondi complet, une bordure subtile, une couleur claire pour le texte, une taille de police réduite pour s'adapter à l'esthétique générale, et une transformation en majuscules avec un espacement entre les lettres pour renforcer l'aspect de badge */
+.badge-new {
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+  border-color: transparent;
+  color: #022c22;
+}
+/* Badge "New", avec un dégradé vert vif pour attirer l'attention, une bordure transparente pour ne pas distraire du dégradé, et une couleur de texte sombre pour assurer une bonne lisibilité */
+.product-card::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle at top, rgba(255, 255, 255, 0.16), transparent 55%);
+  opacity: 0;
+  transition: opacity 250ms ease-out, transform 250ms ease-out;
+  transform: translateY(12%);
+  z-index: -1;
+}
+/* Pseudo-élément avant de la carte de produit, utilisé pour créer un effet de halo lumineux subtil lors du survol, avec une transition pour l'opacité et la transformation afin de créer une animation fluide */
+.product-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 34px 90px rgba(15, 23, 42, 0.95), 0 0 60px rgba(96, 165, 250, 0.55);
+  border-color: rgba(226, 232, 240, 0.95);
+}
+/* Effet de survol pour la carte de produit, avec une translation vers le haut et une légère mise à l'échelle pour simuler un effet de levitation, une ombre portée plus prononcée pour renforcer l'effet de survol, et un changement de couleur de bordure pour faire ressortir davantage la carte du fond */
+.product-card:hover::before {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Effet de survol pour le pseudo-élément avant de la carte de produit, avec une augmentation de l'opacité pour rendre le halo lumineux visible, et une transformation pour aligner le halo avec la carte lors du survol */
+.product-card.is-hidden {
+  display: none;
+}
+/* Classe utilitaire pour masquer les cartes de produit qui ne correspondent pas aux filtres de recherche, en utilisant display: none pour les retirer du flux de mise en page et éviter les problèmes d'espacement */
+.product-card img {
+  height: 220px;
+  object-fit: cover;
+}
+/* Image de la carte de produit, avec une hauteur fixe pour assurer une uniformité dans la grille, et un object-fit: cover pour s'assurer que l'image remplit le conteneur sans être déformée */
+.product-card .card-body {
+  padding: 1.6rem 1.8rem 1.8rem;
+}
+/* Corps de la carte de produit, avec un espacement généreux pour séparer les éléments et assurer une bonne lisibilité */
+.product-card .card-title {
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+}
+/* Titre de la carte de produit, avec une taille de police légèrement plus grande pour le faire ressortir, et un espacement inférieur pour séparer du texte descriptif */
+.product-card .card-text {
+  font-size: 0.95rem;
+}
+/* Description de la carte de produit, avec une taille de police réduite pour s'adapter à l'esthétique générale, et une couleur atténuée pour différencier du titre et s'intégrer à l'esthétique sombre du site */
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.6rem;
+}
+/* Conteneur des métadonnées de la carte de produit, avec un affichage en flex pour aligner les éléments horizontalement, une justification entre les éléments pour les séparer, et un alignement centré pour équilibrer la mise en page */
+.product-price {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+/* Prix de la carte de produit, avec une taille de police réduite pour s'adapter à l'esthétique générale, et une graisse de police plus élevée pour le faire ressortir du reste du texte */
+.product-chip {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  border: 1px solid rgba(209, 213, 219, 0.9);
+  color: rgba(243, 244, 246, 0.96);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+
+/* Utilities */
+.text-white {
+  color: var(--text-main) !important;
+}
+
+@media (max-width: 768px) {
+  .hero-content {
+    padding-top: 1.5rem;
+  }
+
+  #about,
+  #product {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+}
+
+/* Version simplifiée et testée */
+.cta-simple {
+  background: linear-gradient(135deg, #0a0c10, #1a1e2a);
+  padding: 4rem 2rem;
+  border-radius: 40px;
+  text-align: center;
+  color: white;
+  margin: 2rem auto;
+  max-width: 1200px;
+}
+/* Section d'appel à l'action simple, avec un fond sombre en dégradé, un arrondi prononcé, un espacement généreux, une mise en page centrée pour le texte, et une couleur de texte blanche pour contraster avec le fond */
+.cta-simple h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+/* Titre de l'appel à l'action, avec une taille de police importante pour attirer l'attention, et un espacement inférieur pour séparer du texte explicatif */
+.cta-simple p {
+  font-size: 1.2rem;
+  opacity: 0.8;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+/* Texte explicatif de l'appel à l'action, avec une taille de police réduite pour s'adapter à l'esthétique générale, une opacité réduite pour différencier du titre, une largeur maximale pour assurer la lisibilité, et un espacement inférieur pour séparer du bouton */
+.btn-cta-test {
+  background: #91969b;
+  color: white;
+  padding: 1rem 2.5rem;
+  border-radius: 40px;
+  text-decoration: none;
+  display: inline-block;
+  font-weight: 600;
+  transition: 0.2s;
+}
+/* Bouton d'appel à l'action simple, avec un fond gris moyen, une couleur de texte blanche pour contraster avec le fond, un espacement généreux pour le rendre facilement cliquable, un arrondi prononcé pour correspondre à l'esthétique générale du site, et une transition pour les effets de survol */
+.btn-cta-test:hover {
+  background: #656667;
+  transform: scale(1.05);
+}  
+/* Effet de survol pour le bouton d'appel à l'action simple, avec un changement de couleur de fond pour indiquer l'interactivité, et une légère mise à l'échelle pour simuler un effet de rebond et attirer davantage l'attention sur le bouton */
+.apple-footer{
+
+background:#000;
+
+color:#6e6e73;
+
+padding:60px 0 20px;
+
+font-size:14px;
+
+}
+/* Section de pied de page, avec un fond sombre, une couleur de texte atténuée pour différencier du contenu principal, et un espacement généreux pour séparer du reste du site */
+.apple-footer h6{
+
+color:#f5f5f7;
+
+font-size:14px;
+
+margin-bottom:15px;
+
+}
+/* Liste de navigation dans le pied de page, avec une suppression du style de liste pour un look épuré, et un padding nul pour aligner les éléments avec le reste du contenu du pied de page */
+.apple-footer ul{
+
+list-style:none;
+
+padding:0;
+
+}
+/* Liens de navigation dans le pied de page, avec une couleur atténuée pour s'intégrer à l'esthétique sombre du site, une suppression de la décoration de texte pour un look épuré, et une transition pour les effets de survol */
+.apple-footer ul li{
+
+margin-bottom:8px;
+
+}
+/* Liens de navigation dans le pied de page, avec une couleur atténuée pour s'intégrer à l'esthétique sombre du site, une suppression de la décoration de texte pour un look épuré, et une transition pour les effets de survol */
+.apple-footer ul li a{
+
+color:#6e6e73;
+
+text-decoration:none;
+
+transition:0.3s;
+
+}
+/* Liens de navigation dans le pied de page, avec une couleur atténuée pour s'intégrer à l'esthétique sombre du site, une suppression de la décoration de texte pour un look épuré, et une transition pour les effets de survol */
+.apple-footer ul li a:hover{
+
+color:#ffffff;
+
+}
+/* Liens de navigation dans le pied de page, avec une couleur atténuée pour s'intégrer à l'esthétique sombre du site, une suppression de la décoration de texte pour un look épuré, et une transition pour les effets de survol */
+.apple-social a{
+
+color:#6e6e73;
+
+font-size:20px;
+
+margin-right:15px;
+
+transition:0.3s;
+
+}
+/* Liens des réseaux sociaux dans le pied de page, avec une couleur atténuée pour s'intégrer à l'esthétique sombre du site, une taille de police plus grande pour les faire ressortir, un espacement entre les icônes pour éviter l'encombrement, et une transition pour les effets de survol */
+.apple-social a:hover{
+
+color:#ffffff;
+
+}
+/* Ligne de séparation dans le pied de page, avec une couleur de bordure sombre pour s'intégrer à l'esthétique générale du site, et un espacement vertical généreux pour séparer les différentes sections du pied de page */
+.apple-footer hr{
+
+border-color:#333;
+
+margin:30px 0;
+
+}
+/* Section de pied de page, avec un fond sombre, une couleur de texte atténuée pour différencier du contenu principal, et un espacement généreux pour séparer du reste du site */
+.copyright{
+
+text-align:center;
+
+font-size:13px;
+
+color:#6e6e73;
+
+}
+/* Barre de navigation personnalisée, avec un fond sombre semi-transparent pour s'intégrer à l'esthétique générale du site, un effet de flou pour ajouter de la profondeur, et un padding pour espacer les éléments de navigation */
+.custom-navbar{
+background: rgba(0,0,0,0.8);
+backdrop-filter: blur(10px);
+padding:12px 20px;
+}
+/* Logo de la barre de navigation, avec une taille de police plus grande pour le faire ressortir, une graisse de police élevée pour renforcer l'identité de marque, et un espacement entre les lettres pour améliorer la lisibilité et correspondre à l'esthétique générale du site */
+.navbar-brand{
+font-size:20px;
+}
+/* Boutons de navigation dans la barre de navigation, avec un fond sombre semi-transparent pour s'intégrer à l'esthétique générale du site, une couleur de texte claire pour contraster avec le fond, une taille de police réduite pour s'adapter à l'esthétique générale, une transformation en majuscules avec un espacement entre les lettres pour renforcer l'aspect de bouton, et une transition pour les effets de survol */
+.nav-btn{
+border-radius:20px;
+padding:6px 18px;
+transition:0.3s;
+}
+/* Effet de survol pour les boutons de navigation, avec une légère mise à l'échelle pour simuler un effet de rebond et attirer davantage l'attention sur les boutons */
+.nav-btn:hover{
+transform:scale(1.05);
+}
+/* Styles spécifiques pour l'icône du panier dans la barre de navigation, avec une couleur blanche pour contraster avec le fond sombre de la navbar, une suppression de la décoration de texte pour un look épuré, et un positionnement relatif pour permettre le placement du badge de compteur */
+.cart-icon{
+color:white;
+text-decoration:none;
+position:relative;
+}
+/* Effet de survol pour l'icône du panier, avec un changement de couleur pour indiquer l'interactivité et attirer l'attention sur l'icône */
+.cart-icon:hover{
+color:#ccc;
+}
+/* Petit badge de compteur sur l'icône du panier, positionné en haut à droite de l'icône, avec un fond bleu vif pour attirer l'attention, une couleur de texte blanche pour assurer une bonne lisibilité, une taille de police réduite pour s'adapter à l'esthétique générale du site, un padding pour rendre le badge suffisamment grand pour contenir les chiffres, un arrondi complet pour créer un badge circulaire, et une graisse de police élevée pour faire ressortir le nombre d'articles dans le panier */
+.cart-count{
+position:absolute;
+top:-6px;
+right:-10px;
+background:#0071e3;
+color:white;
+font-size:11px;
+padding:2px 6px;
+border-radius:50px;
+font-weight:600;
+}

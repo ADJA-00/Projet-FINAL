@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Universe</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  </head>
+<body>
+    
+    <!-- en-tête du site (barre de navigation) -->
+    <header>
+
+
+      <nav class="navbar navbar-expand-lg navbar-dark custom-navbar fixed-top">
+  <div class="container-fluid">
+    <!-- logo de la marque -->
+    <a class="navbar-brand fw-semibold" href="#accueil">
+      <i class="fa-brands fa-apple me-2"></i>
+      Apple • Universe
+    </a>
+    <!-- bouton mobile pour basculer le menu -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <!-- contenu collapsible de la barre de navigation -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <!-- éléments de menu alignés à gauche -->
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="#accueil">Accueil</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#about">À propos</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#product">Produits</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+      </ul>
+
+      <!-- zone de boutons situés à droite (connexion, panier, etc.) -->
+      <div class="d-flex align-items-center gap-3">
+
+        <!-- lien vers page de connexion -->
+        <a href="login.html" class="btn btn-outline-light btn-sm nav-btn">
+          Se connecter
+        </a>
+
+        <!-- lien vers page d'inscription -->
+        <a href="login.html" class="btn btn-light btn-sm nav-btn fw-semibold">
+          S’inscrire
+        </a>
+    <div class="d-flex align-items-center gap-3">
+
+      <!-- icône du panier (offcanvas Bootstrap) -->
+  <a href="#" class="cart-icon position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas">
+
+    <i class="bi bi-bag fs-5"></i>
+
+    <span class="cart-count">0</span>
+
+  </a>
+      </div>
+    </div>
+  </div>
+
+      
+    </div>
+  </div>
+</nav>
+
+  
+        <!-- section "hero" avec vidéo de fond -->
+    <section class="hero-video" id="accueil">
+
+      <video class="hero-bg" autoplay muted loop playsinline>
+        <source src="https://www.apple.com/105/media/us/ipad-pro/2024/97d7edf3-aac0-443d-9731-38d40ff50951/anim/trackpad/large_2x.mp4" type="video/mp4">
+      </video> 
+    <div class="hero-content">
+          <p class="hero-kicker">Nouveau • Collection 2026</p>
+          <h1 class="hero-title">
+            Plongez dans l’univers
+            <span>Apple</span>
+          </h1>
+          <p class="hero-subtitle">
+            Des appareils pensés pour se compléter, du Mac à votre poche, avec un design iconique et une puissance fluide au quotidien.
+          </p>
+          <!-- bouton d'appel à l'action vers la section produit -->
+          <a href="#product" class="btn btn-apple btn-lg">
+            Voir les produits phares ➤
+          </a>
+    </div>
+
+</section>
+
+
+  <!-- section "À propos" -->
+
+  <section class="py-5 about-section" id="about">
+    <div class="container">
+    <h1 class="text-center mb-4 text-white">À propos de nous</h1>
+    <p class="text-center about-subtitle mb-5">
+      Une vision guidée par le design, la simplicité et la puissance de la technologie.
+    </p>
+   <div class="row align-items-center about-content">
+    <div class="col-md-5 text-center mb-4 mb-md-0">
+    <div class="about-image-wrap">
+      <img src="img.jpeg" alt="Univers Apple dans un espace de travail" class="image img-fluid rounded-circle">
+      <div class="about-glow"></div>
+    </div>
+    </div>
+    <div class="col-md-7">
+      <div class="about-card">
+      <p class="lead mb-3 text-white">
+       Au fil du temps, la marque a bâti une identité forte, reconnue à l’échelle internationale pour son approche minimaliste et son sens du détail. 
+      </p>
+      <p class="mb-3">
+       Son influence dépasse le produit lui-même pour devenir une véritable référence dans l’univers technologique, avec des expériences conçues pour être fluides, intuitives et élégantes.
+      </p>
+      <p class="mb-0">
+       Année après année, cette vision s’affirme à travers des produits pensés pour s’intégrer naturellement dans le quotidien, tout en repoussant les limites de ce qu’il est possible de créer avec la technologie.
+      </p>
+      </div>
+    </div>
+  </div>
+  </div>
+  </section>
+
+  <!-- section de recherche filtrée par catégorie -->
+
+  <section class="py-5 search-section" id="search">
+    <div class="container">
+      <div class="search-inner">
+        <h2 class="text-white mb-3 text-center">Rechercher une catégorie</h2>
+        <p class="search-subtitle text-center mb-4">
+          Trouvez rapidement le produit qui vous correspond par type d’appareil ou par usage.
+        </p>
+
+        <div class="search-input-wrap">
+          <span class="search-icon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </span>
+          <input
+            type="text"
+            class="search-input"
+            placeholder="Rechercher : Mac, iPhone, iPad, musique, TV..."
+          />
+        </div>
+
+        <div class="search-filters">
+          <button class="search-pill">Tous les produits</button>
+          <button class="search-pill">Mac</button>
+          <button class="search-pill">iPhone</button>
+          <button class="search-pill">iPad</button>
+          <button class="search-pill">Apple Watch</button>
+          <button class="search-pill">Audio</button>
+          <button class="search-pill">TV & Maison</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- section présentant les produits -->
+
+   <section class="py-5 product-section" id="product">
+    <div class="container">
+      <div class="product-header text-center">
+        <h1 class="text-white mb-3">Nos produits</h1>
+        <p class="product-subtitle">
+          Une sélection d’appareils pensés pour se compléter, du Mac au salon, en passant par votre poche et votre poignet.
+        </p>
+        <div class="product-tags">
+          <span class="product-tag">Mac</span>
+          <span class="product-tag">iPhone</span>
+          <span class="product-tag">iPad</span>
+          <span class="product-tag">Accessoires</span>
+        </div>
+      </div>
+
+      <div class="row row-cols-1 row-cols-md-3 g-4 product-grid">
+
+        <!-- carte produit 1 (MacBook Air) -->
+        <div class="col">
+          <div class="card product-card h-100" data-category="mac" data-keywords="macbook air ordinateur portable m4">
+            <div class="product-badge">Best-seller</div>
+            <img src="Mac.jpeg" class="card-img-top" alt="MacBook Air">
+            <div class="card-body">
+              <h5 class="card-title">MacBook Air</h5>
+              <p class="card-text">
+                Ultraléger, super puissant avec la puce M4, parfait pour le travail, les études et la création.
+              </p>
+              <div class="product-meta">
+                <span class="product-price">À partir de 263000 XOF</span>
+                <span class="product-chip">Puce M4</span>
+              </div>
+              <div class="d-flex justify-content-center mt-3">
+                <a href="#" class="btn btn-apple">Ajouter au panier</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- carte produit 2 (iPhone 17 Pro) -->
+        <div class="col">
+          <div class="card product-card h-100" data-category="iphone" data-keywords="iphone smartphone telephone">
+            <div class="product-badge badge-new">Nouveau</div>
+            <img src="iphone.jpeg" class="card-img-top" alt="iPhone 17 Pro">
+            <div class="card-body">
+              <h5 class="card-title">iPhone 17 Pro</h5>
+              <p class="card-text">
+                Un écran toujours plus lumineux, des performances extrêmes et un appareil photo pensé pour les pros.
+              </p>
+              <div class="product-meta">
+                <span class="product-price">À partir de 1 000000 XOF </span>
+                <span class="product-chip">A19 Pro</span>
+              </div>
+              <div class="d-flex justify-content-center mt-3">
+                <a href="#" class="btn btn-apple">Ajouter au panier</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- carte produit 3 (iPad Pro) -->
+        <div class="col">
+          <div class="card product-card h-100" data-category="ipad" data-keywords="ipad tablette pencil">
+            <img src="Ipad.jpeg" class="card-img-top" alt="iPad Pro">
+            <div class="card-body">
+              <h5 class="card-title">iPad Pro</h5>
+              <p class="card-text">
+                Un écran époustouflant, une réactivité immédiate et une compatibilité avec Apple Pencil pour libérer votre créativité.
+              </p>
+              <div class="product-meta">
+                <span class="product-price">À partir de  230000 XOF</span>
+                <span class="product-chip">Puce M4</span>
+              </div>
+              <div class="d-flex justify-content-center mt-3">
+                <a href="#" class="btn btn-apple">Ajouter au panier</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- carte produit 4 (Apple Watch) -->
+        <div class="col">
+          <div class="card product-card h-100" data-category="watch" data-keywords="apple watch montre sante sport">
+            <img src="apple-watch.jpeg" class="card-img-top" alt="Apple Watch">
+            <div class="card-body">
+              <h5 class="card-title">Apple Watch</h5>
+              <p class="card-text">
+                Suivi santé avancé, activités, notifications et musique, toujours à votre poignet.
+              </p>
+              <div class="product-meta">
+                <span class="product-price">À partir de 49900 XOF</span>
+                <span class="product-chip">Suivi santé</span>
+              </div>
+              <div class="d-flex justify-content-center mt-3">
+                <a href="#" class="btn btn-apple">Ajouter au panier</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- carte produit 5 (AirPods Pro) -->
+        <div class="col">
+          <div class="card product-card h-100" data-category="audio" data-keywords="airpods ecouteurs musique audio">
+            <img src="airpods-pro.jpeg" class="card-img-top" alt="AirPods Pro">
+            <div class="card-body">
+              <h5 class="card-title">AirPods Pro</h5>
+              <p class="card-text">
+                Une immersion sonore exceptionnelle, avec réduction active du bruit et audio spatial personnalisé.
+              </p>
+              <div class="product-meta">
+                <span class="product-price">À partir de 29900 XOF</span>
+                <span class="product-chip">Audio spatial</span>
+              </div>
+              <div class="d-flex justify-content-center mt-3">
+                <a href="#" class="btn btn-apple">Ajouter au panier</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- carte produit 6 (Apple TV 4K) -->
+        <div class="col">
+          <div class="card product-card h-100" data-category="tv" data-keywords="apple tv television maison salon">
+            <img src="apple-TV.jpeg" class="card-img-top" alt="Apple TV 4K">
+            <div class="card-body">
+              <h5 class="card-title">Apple TV 4K</h5>
+              <p class="card-text">
+                Une image 4K HDR spectaculaire, vos services préférés et vos jeux sur grand écran.
+              </p>
+              <div class="product-meta">
+                <span class="product-price">À partir de 199000 XOF</span>
+                <span class="product-chip">4K HDR</span>
+              </div>
+              <div class="d-flex justify-content-center mt-3">
+                <a href="#" class="btn btn-apple">Ajouter au panier</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- carte produit 7 (Mac mini) -->
+        <div class="col">
+          <div class="card product-card h-100" data-category="mac" data-keywords="mac mini ordinateur m4 mini compact">
+            <img src="mac-mini.jpeg" class="card-img-top" alt="Mac mini">
+            <div class="card-body">
+              <h5 class="card-title">Mac mini</h5>
+              <p class="card-text">
+                Compact et puissant, idéal pour le travail et la créativité avec la puce M4.
+              </p>
+              <div class="product-meta">
+                <span class="product-price">À partir de 159900 XOF</span>
+                <span class="product-chip">M4</span>
+              </div>
+              <div class="d-flex justify-content-center mt-3">
+                <a href="#" class="btn btn-apple">Ajouter au panier</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- carte produit 8 (HomePod) -->
+        <div class="col">
+          <div class="card product-card h-100" data-category="audio" data-keywords="homepod enceinte intelligente siri son">
+            <img src="homepod.jpeg" class="card-img-top" alt="HomePod">
+            <div class="card-body">
+              <h5 class="card-title">HomePod</h5>
+              <p class="card-text">
+                Enceinte intelligente avec Siri, son immersif et intégration complète à l'écosystème Apple.
+              </p>
+              <div class="product-meta">
+                <span class="product-price">À partir de 89900 XOF</span>
+                <span class="product-chip">Son spatial</span>
+              </div>
+              <div class="d-flex justify-content-center mt-3">
+                <a href="#" class="btn btn-apple">Ajouter au panier</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- carte produit 9 (Magic Keyboard) -->
+        <div class="col">
+          <div class="card product-card h-100" data-category="accessoires" data-keywords="magic keyboard clavier wireless accessoire">
+            <img src="magic-keyboard.jpeg" class="card-img-top" alt="Magic Keyboard">
+            <div class="card-body">
+              <h5 class="card-title">Magic Keyboard</h5>
+              <p class="card-text">
+                Clavier sans fil avec batterie rechargeable, design élégant et frappe silencieuse.
+              </p>
+              <div class="product-meta">
+                <span class="product-price">À partir de 59900 XOF</span>
+                <span class="product-chip">Wireless</span>
+              </div>
+              <div class="d-flex justify-content-center mt-3">
+                <a href="#" class="btn btn-apple">Ajouter au panier</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+   </section>
+
+  <!-- offcanvas Bootstrap servant de panier -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartCanvas">
+
+  <div class="offcanvas-header">
+    <h5>Votre panier</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+
+  <div class="offcanvas-body">
+
+    <p class="text-muted">Votre panier est vide</p>
+
+    <div class="d-grid">
+      <button class="btn btn-dark">Commander</button>
+    </div>
+
+  </div>
+
+</div>
+
+  <!-- appel à l'action simple avant le footer -->
+  <section class="cta-simple container">
+  <h2>Prêt à rejoindre l’univers Apple ?</h2>
+  <p>Découvrez nos offres exclusives et nos services personnalisés.</p>
+  <a href="contact.html" class="btn-cta-test">En profiter</a>
+</section>
+
+
+
+<!-- pied de page -->
+<footer class="apple-footer">
+
+<div class="container">
+
+<div class="row">
+
+<!-- Colonne Produits -->
+<!-- colonne du footer listant les produits -->
+<div class="col-md-2 col-6">
+<h6>Produits</h6>
+<ul>
+<li><a href="mac.html">Mac</a></li>
+<li><a href="iphone.html">iPhone</a></li>
+<li><a href="#">iPad</a></li>
+<li><a href="#">AirPods</a></li>
+<li><a href="#">Watch</a></li>
+</ul>
+</div>
+
+<!-- Colonne Compte -->
+<!-- colonne du footer pour la section compte utilisateur -->
+<div class="col-md-2 col-6">
+<h6>Compte</h6>
+<ul>
+<li><a href="#">Gérer votre compte</a></li>
+<li><a href="#">Apple ID</a></li>
+<li><a href="#">Commandes</a></li>
+</ul>
+</div>
+
+<!-- Colonne Support -->
+<!-- colonne du footer pour les liens d'assistance -->
+<div class="col-md-2 col-6">
+<h6>Support</h6>
+<ul>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="#">Assistance</a></li>
+<li><a href="#">FAQ</a></li>
+</ul>
+</div>
+
+<!-- Colonne Entreprise -->
+<!-- colonne du footer dédiée aux informations sur l'entreprise -->
+<div class="col-md-3 col-6">
+<h6>Entreprise</h6>
+<ul>
+<li><a href="#">À propos</a></li>
+<li><a href="#">Carrières</a></li>
+<li><a href="#">Actualités</a></li>
+</ul>
+</div>
+
+<!-- Réseaux sociaux -->
+<!-- section des icônes de réseaux sociaux -->
+<div class="col-md-3 col-12">
+<h6>Suivez-nous</h6>
+
+<div class="apple-social">
+
+<a href="#"><i class="bi bi-facebook"></i></a>
+
+<a href="#"><i class="bi bi-instagram"></i></a>
+
+<a href="#"><i class="bi bi-twitter-x"></i></a>
+
+<a href="#"><i class="bi bi-youtube"></i></a>
+
+<a href="#"><i class="bi bi-linkedin"></i></a>
+
+</div>
+
+</div>
+
+</div>
+
+<hr>
+
+<p class="copyright">
+© 2026 Apple Universe — Tous droits réservés
+</p>
+
+</div>
+
+</footer>
+
+
+   <script>
+    // sélection des éléments utiles pour le filtrage des produits
+    const searchInput = document.querySelector('.search-input');
+    const searchPills = document.querySelectorAll('.search-pill');
+    const productCards = document.querySelectorAll('.product-card');
+
+    function applyFilters() {
+      // récupération de la catégorie active et du texte de recherche
+      const activePill = document.querySelector('.search-pill.active');
+      const categoryFilter = activePill ? activePill.dataset.filter : 'all';
+      const textFilter = (searchInput?.value || '').toLowerCase().trim();
+
+      // parcours des cartes produits pour appliquer ou non la classe 'is-hidden'
+      productCards.forEach((card) => {
+        const category = card.dataset.category || '';
+        const keywords = (card.dataset.keywords || '') + ' ' + card.textContent.toLowerCase();
+
+        const matchCategory = categoryFilter === 'all' || category === categoryFilter;
+        const matchText = !textFilter || keywords.includes(textFilter);
+
+        if (matchCategory && matchText) {
+          card.classList.remove('is-hidden');
+        } else {
+          card.classList.add('is-hidden');
+        }
+      });
+    }
+
+    if (searchInput && searchPills.length && productCards.length) {
+      // état initial : tous les produits doivent être affichés
+      searchPills.forEach((pill) => {
+        if (pill.textContent.trim().toLowerCase().startsWith('tous')) {
+          pill.dataset.filter = 'all';
+          pill.classList.add('active');
+        } else {
+          const label = pill.textContent.trim().toLowerCase();
+          if (label.includes('mac')) pill.dataset.filter = 'mac';
+          else if (label.includes('iphone')) pill.dataset.filter = 'iphone';
+          else if (label.includes('ipad')) pill.dataset.filter = 'ipad';
+          else if (label.includes('watch')) pill.dataset.filter = 'watch';
+          else if (label.includes('audio')) pill.dataset.filter = 'audio';
+          else if (label.includes('tv')) pill.dataset.filter = 'tv';
+        }
+
+        // clic sur une pastille de filtre
+        pill.addEventListener('click', () => {
+          searchPills.forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          applyFilters();
+        });
+      });
+
+      // filtrage en temps réel lors de la saisie
+      searchInput.addEventListener('input', () => {
+        applyFilters();
+      });
+    }
+
+
+  // gestion simple du compteur de panier
+  // tableau d'objets représentant les articles ajoutés au panier
+  let cartItems = [];
+  // restaurer depuis le localStorage si disponible
+  try {
+    const stored = localStorage.getItem('cartItems');
+    if (stored) cartItems = JSON.parse(stored);
+  } catch (err) {
+    console.warn('impossible de restaurer le panier', err);
+  }
+
+  // afficher immédiatement l'état du panier (compteur + contenu)
+  updateCartDisplay();
+
+  // met à jour le contenu de l'offcanvas et le compteur
+  function updateCartDisplay() {
+    const cartBody = document.querySelector("#cartCanvas .offcanvas-body");
+    cartBody.innerHTML = ""; // vider l'ancien contenu
+
+    // sauvegarder immédiatement l'état du panier
+    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+
+    if (cartItems.length === 0) {
+      const p = document.createElement("p");
+      p.className = "text-muted";
+      p.textContent = "Votre panier est vide";
+      cartBody.appendChild(p);
+    } else {
+      const list = document.createElement("ul");
+      list.className = "list-group mb-3";
+      cartItems.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.className = "list-group-item d-flex justify-content-between align-items-center";
+        // miniature + nom + contrôles de quantité
+        const left = document.createElement('div');
+        left.className = 'd-flex align-items-center';
+        if (item.image) {
+          const img = document.createElement('img');
+          img.src = item.image;
+          img.className = 'cart-thumb me-2 rounded';
+          left.appendChild(img);
+        }
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = item.name;
+        left.appendChild(nameSpan);
+        li.appendChild(left);
+        // conteneur pour les boutons qty
+        const controls = document.createElement('div');
+        controls.className = 'd-flex align-items-center';
+        const decr = document.createElement('button');
+        decr.className = 'btn btn-sm btn-outline-secondary';
+        decr.textContent = '-';
+        decr.addEventListener('click', () => {
+          if (item.qty > 1) {
+            item.qty -= 1;
+          } else {
+            cartItems.splice(index, 1);
+          }
+          updateCartDisplay();
+        });
+        const qtyLabel = document.createElement('span');
+        qtyLabel.className = 'mx-1';
+        qtyLabel.textContent = item.qty;
+        const incr = document.createElement('button');
+        incr.className = 'btn btn-sm btn-outline-secondary';
+        incr.textContent = '+';
+        incr.addEventListener('click', () => {
+          item.qty += 1;
+          updateCartDisplay();
+        });
+        controls.appendChild(decr);
+        controls.appendChild(qtyLabel);
+        controls.appendChild(incr);
+        li.appendChild(nameSpan);
+        li.appendChild(controls);
+        const span = document.createElement("span");
+        span.className = "badge bg-primary rounded-pill me-2";
+        span.textContent = item.price;
+        // bouton supprimer
+        const rem = document.createElement('button');
+        rem.className = 'btn btn-sm btn-outline-danger';
+        rem.textContent = '×';
+        rem.addEventListener('click', () => {
+          cartItems.splice(index, 1);
+          updateCartDisplay();
+        });
+        li.appendChild(span);
+        li.appendChild(rem);
+        // ajouter un petit effet au survol
+        li.addEventListener('mouseenter', () => li.classList.add('shadow-sm'));
+        li.addEventListener('mouseleave', () => li.classList.remove('shadow-sm'));
+        list.appendChild(li);
+      });
+      cartBody.appendChild(list);
+      const total = cartItems.reduce((sum, i) => sum + i.rawPrice * i.qty, 0);
+      const totP = document.createElement("p");
+      totP.className = "text-end fw-semibold";
+      totP.textContent = `Total : ${total} XOF`;
+      cartBody.appendChild(totP);
+    }
+    // ajouter le bouton de commande en bas, quel que soit l'état
+    const btnWrapper = document.createElement("div");
+    btnWrapper.className = "d-grid";
+    const orderBtn = document.createElement("button");
+    orderBtn.className = "btn btn-dark";
+    orderBtn.textContent = "Commander";
+    orderBtn.addEventListener('click', () => {
+      alert('Merci pour votre commande !');
+      cartItems = [];
+      updateCartDisplay();
+    });
+    btnWrapper.appendChild(orderBtn);
+    cartBody.appendChild(btnWrapper);
+
+    document.querySelector(".cart-count").textContent = cartItems.length;
+  }
+
+  // ajout d'un produit au panier
+  document.querySelectorAll(".btn-apple").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      const card = e.target.closest('.product-card');
+      if (!card) return; // ne rien faire si le bouton n'est pas dans une carte produit
+      // empêcher le lien # de changer l'URL et recharger la page
+      e.preventDefault();
+      const name = card.querySelector('.card-title')?.textContent.trim() || 'Produit';
+      const priceText = card.querySelector('.product-price')?.textContent.trim() || '';
+      const rawPrice = parseInt(priceText.replace(/[^0-9]/g, ''), 10) || 0;
+      // si déjà dans le panier, augmenter la quantité, sinon ajouter
+      let existing = cartItems.find(i => i.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cartItems.push({ name, price: priceText, rawPrice, qty: 1, image: card.querySelector('img')?.src });
+      }
+      updateCartDisplay();
+    });
+  });
+
+  // prise en charge du clic sur toute la carte produit (utile si l'utilisateur
+  // clique en dehors du bouton spécifique)
+  document.querySelectorAll('.product-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      // ignorer si l'on a déjà traité le clic via le bouton
+      if (e.target.closest('.btn-apple')) return;
+      const name = card.querySelector('.card-title')?.textContent.trim() || 'Produit';
+      const priceText = card.querySelector('.product-price')?.textContent.trim() || '';
+      const rawPrice = parseInt(priceText.replace(/[^0-9]/g, ''), 10) || 0;
+      let existing = cartItems.find(i => i.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cartItems.push({ name, price: priceText, rawPrice, qty: 1, image: card.querySelector('img')?.src });
+      }
+      updateCartDisplay();
+    });
+  });
+
+
+
+
+   </script>
+
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>     
+</body>
+</html>

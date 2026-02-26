@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apple Universe • Account</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Inter",sans-serif;
+}
+
+/* corps de la page avec fond dégradé et disposition flex */
+body{
+height:100vh;
+background:
+radial-gradient(circle at 20% 20%, #0071e3, transparent 40%),
+radial-gradient(circle at 80% 80%, #00c6ff, transparent 40%),
+#000;
+color:white;
+display:flex;
+overflow:hidden;
+}
+
+/* APP CONTAINER */
+#app{
+width:100%;
+display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:260px;
+background:rgba(255,255,255,0.04);
+backdrop-filter:blur(20px);
+border-right:1px solid rgba(255,255,255,0.08);
+padding:30px;
+display:flex;
+flex-direction:column;
+align-items:center;
+animation:slideIn 0.6s ease;
+}
+
+@keyframes slideIn{
+from{transform:translateX(-50px);opacity:0;}
+to{transform:translateX(0);opacity:1;}
+}
+/* nom utilisateur dans la sidebar */
+.sidebar h3{
+font-weight:500;
+margin-bottom:5px;
+}
+/* adresse email dans la sidebar */
+.sidebar p{
+font-size:14px;
+opacity:0.7;
+margin-bottom:20px;
+}
+/* boutons de la sidebar */
+.sidebar button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:rgba(255,255,255,0.06);
+color:white;
+transition:0.3s;
+}
+/* effet survol des boutons */
+.sidebar button:hover{
+background:#0071e3;
+transform:translateX(5px);
+}
+/* bouton déconnexion en rouge */
+.logout{
+background:rgba(255,0,0,0.15)!important;
+}
+/* survol logout en rouge vif */
+.logout:hover{
+background:red!important;
+}
+
+/* MAIN */
+.main{
+flex:1;
+padding:40px;
+display:flex;
+justify-content:center;
+align-items:center;
+animation:fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.05);
+padding:40px;
+border-radius:20px;
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,0.1);
+width:500px;
+box-shadow:
+0 0 40px rgba(0,113,227,0.3);
+}
+
+/* AUTH */
+.auth{
+width:380px;
+margin:auto;
+margin-top:auto;
+margin-bottom:auto;
+background:rgba(255,255,255,0.05);
+padding:35px;
+border-radius:20px;
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,0.1);
+box-shadow:
+0 0 50px rgba(0,113,227,0.4);
+animation:fadeIn 0.8s ease;
+}
+/* titre du formulaire */
+.auth h2{
+text-align:center;
+margin-bottom:20px;
+font-weight:500;
+}
+
+/* INPUT */
+input{
+width:100%;
+padding:14px;
+margin-top:12px;
+border:none;
+border-radius:10px;
+background:rgba(255,255,255,0.06);
+color:white;
+outline:none;
+transition:0.3s;
+}
+/* focus sur les inputs */
+input:focus{
+background:rgba(255,255,255,0.1);
+box-shadow:0 0 10px rgba(0,113,227,0.5);
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:14px;
+margin-top:15px;
+border:none;
+border-radius:10px;
+background:linear-gradient(135deg,#0071e3,#00c6ff);
+color:white;
+cursor:pointer;
+font-weight:500;
+transition:0.3s;
+}
+/* survol des boutons */
+button:hover{
+transform:scale(1.03);
+box-shadow:0 0 20px rgba(0,113,227,0.6);
+}
+
+/* LINK */
+.link{
+text-align:center;
+margin-top:15px;
+color:#00c6ff;
+cursor:pointer;
+font-size:14px;
+}
+
+.link:hover{
+text-decoration:underline;
+}
+
+
+
+</style>
+
+</head>
+<body>
+
+<!-- conteneur principal où le contenu dynamique sera injecté -->
+<div id="app"></div>
+
+<script>
+
+// référence à l'élément racine de l'application
+let app=document.getElementById("app");
+
+let currentUser=JSON.parse(localStorage.getItem("currentUser"));
+
+// si un utilisateur est déjà connecté, afficher le tableau de bord
+if(currentUser){
+	showDashboard();
+}else{
+	showLogin();
+}
+
+/* AFFICHER LA PAGE DE CONNEXION */
+function showLogin(){
+
+app.innerHTML=`
+
+<div class="auth">
+
+<h2>Connexion</h2>
+
+<input id="email" placeholder="Email">
+
+<input id="password" type="password" placeholder="Mot de passe">
+
+<button onclick="login()">Connexion</button>
+
+<div class="link" onclick="showRegister()">Créer un compte</div>
+
+</div>
+
+`;
+
+}
+
+/* AFFICHER LA PAGE D'INSCRIPTION */
+function showRegister(){
+
+app.innerHTML=`
+
+<div class="auth">
+
+<h2>Inscription</h2>
+
+<input id="name" placeholder="Nom">
+
+<input id="email" placeholder="Email">
+
+<input id="password" type="password" placeholder="Mot de passe">
+
+<input type="file" id="image">
+
+<button onclick="register()">Créer compte</button>
+
+<div class="link" onclick="showLogin()">Connexion</div>
+
+</div>
+
+`;
+
+}
+
+/* TRAITEMENT DE L'INSCRIPTION */
+function register(){
+
+let name=name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+let image=document.getElementById("image").files[0];
+
+	// validation de base des champs
+	if(!name || !email || !password){
+		alert("Remplir tous les champs");
+		return;
+	}
+
+let reader=new FileReader();
+
+reader.onload=function(){
+
+let users=JSON.parse(localStorage.getItem("users"))||[];
+
+		// on empêche les doublons d'email
+		if(users.find(u=>u.email===email)){
+			alert("Email existe");
+			return;
+		}
+
+let user={name,email,password,image:reader.result};
+
+users.push(user);
+
+localStorage.setItem("users",JSON.stringify(users));
+localStorage.setItem("currentUser",JSON.stringify(user));
+
+showDashboard();
+
+}
+
+if(image){
+reader.readAsDataURL(image);
+}else{
+reader.onload();
+}
+
+}
+
+/* TRAITEMENT DE LA CONNEXION */
+function login(){
+
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+let users=JSON.parse(localStorage.getItem("users"))||[];
+
+let user=users.find(u=>u.email===email && u.password===password);
+
+	if(!user){
+		alert("Email ou mot de passe incorrect");
+		return;
+	}
+
+localStorage.setItem("currentUser",JSON.stringify(user));
+
+showDashboard();
+
+}
+
+/* AFFICHER LE TABLEAU DE BORD */
+function showDashboard(){
+
+let user=JSON.parse(localStorage.getItem("currentUser"));
+
+app.innerHTML=`
+
+<div class="sidebar">
+
+<h3>${user.name}</h3>
+
+<p>${user.email}</p>
+
+<button onclick="showHome()">Accueil</button>
+
+<button onclick="showProfile()">Profil</button>
+
+<button class="logout" onclick="logout()">Déconnexion</button>
+
+</div>
+
+<div class="main">
+
+<div class="card" id="content">
+
+<h2>Bienvenue</h2>
+
+<p>Bienvenue dans votre espace Apple Universe</p>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+/* AFFICHER L'ACCUEIL (affiche le contenu bienvenue) */
+function showHome(){
+  const content = document.getElementById("content");
+  if (content) {
+    content.innerHTML = `
+      <h2>Bienvenue</h2>
+      <p>Bienvenue dans votre espace Apple Universe</p>
+    `;
+  }
+}
+
+/* AFFICHER LA PAGE PROFIL */
+function showProfile(){
+
+let user=JSON.parse(localStorage.getItem("currentUser"));
+
+document.getElementById("content").innerHTML=`
+
+<h2>Profil</h2>
+
+<br>
+
+<p><strong>Nom :</strong> ${user.name}</p>
+
+<p><strong>Email :</strong> ${user.email}</p>
+
+`;
+
+}
+
+/* DÉCONNEXION */
+function logout(){
+
+localStorage.removeItem("currentUser");
+
+showLogin();
+
+}
+
+</script>
+
+</body>
+</html>
